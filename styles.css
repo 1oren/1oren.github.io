@@ -260,6 +260,17 @@ body::after {
     padding-right: 0
 }
 
+/* Above the phone breakpoint there is no prompt and no panel: #navlist
+   generates no box at all, so its children stay flex items of #nav and
+   the row behaves exactly as it did before it was wrapped. */
+#navtoggle {
+    display: none
+}
+
+#navlist {
+    display: contents
+}
+
 /* ============================================================
    page
    ============================================================ */
@@ -963,36 +974,114 @@ p:last-child {
         --t-body: 13px
     }
 
-    /* Four items now, and ~/resume.pdf is the longest of them. Rather than
-       let the row overflow on a narrow phone, it scrolls sideways: every
-       item keeps its full label and nothing is ever clipped off-screen
-       without a way to reach it. Scrollbar hidden; the bar is 52px tall,
-       so it reads as a header rather than a strip. */
+    /* The row becomes a prompt you tap, and the entries print underneath
+       like the output of ls. Four of them never fit one row at this width,
+       so collapsing is the only thing that actually fixes it rather than
+       hiding the problem behind a sideways scroll. */
     #nav {
+        display: block;
         gap: 0;
-        padding: 4px 10px;
-        font-size: 11.5px;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        scrollbar-width: none
-    }
-
-    #nav::-webkit-scrollbar {
-        display: none
+        padding: 0;
+        font-size: 12px
     }
 
     #nav .host {
         display: none
     }
 
-    /* 16px of text + 28px of padding = a 44px target, which is the floor
-       Apple and Google both give for something you hit with a thumb. */
-    #nav a,
-    #nav .soon {
-        flex: 0 0 auto;
-        padding: 14px 8px;
-        white-space: nowrap
+    #navtoggle {
+        display: flex;
+        align-items: center;
+        gap: .55ch;
+        width: 100%;
+        padding: 14px 16px;
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: none;
+        text-align: left;
+        background: none;
+        border: 0;
+        color: var(--accent);
+        cursor: pointer
+    }
+
+    #navtoggle .pr {
+        color: var(--faint)
+    }
+
+    #navtoggle .pr em {
+        font-style: normal;
+        color: var(--accent)
+    }
+
+    /* same caret the boot log types behind, so the bar reads as a live
+       prompt waiting on input rather than a menu button */
+    #navtoggle .cur {
+        display: inline-block;
+        width: 6px;
+        height: 13px;
+        background: var(--accent);
+        animation: blink 1.05s steps(1) infinite
+    }
+
+    /* the command has been run, so the cursor stops waiting */
+    #nav.open #navtoggle .cur {
+        animation: none;
+        opacity: 0
+    }
+
+    #navlist {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(var(--bg-rgb), .97);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line)
+    }
+
+    #nav.open #navlist {
+        display: block
+    }
+
+    /* full-width rows at 47px, comfortably past the 44px both Apple and
+       Google give as the floor for a thumb */
+    #navlist a,
+    #navlist .soon {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 15px 16px;
+        border: 0;
+        border-top: 1px solid var(--line-soft);
+        text-align: left;
+        white-space: nowrap;
+        cursor: pointer
+    }
+
+    #navlist .soon {
+        cursor: not-allowed
+    }
+
+    /* ls -1, with the current entry marked the way a prompt marks one.
+       The gutter is always there so nothing shifts when it appears. */
+    #navlist a::before,
+    #navlist .soon::before {
+        content: '';
+        display: inline-block;
+        width: 2ch;
+        color: var(--accent)
+    }
+
+    #navlist a.on::before {
+        content: '>'
+    }
+
+    /* paths on desktop, bare names in the listing */
+    .pfx {
+        display: none
     }
 
     main {

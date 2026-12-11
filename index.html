@@ -25,12 +25,24 @@
 
     <nav id="nav">
         <a class="host" href="#home" aria-label="Home">loren<em>@</em>portfolio</a>
-        <a href="#home" data-v="home">~/about</a>
-        <a href="#work" data-v="work">~/work</a>
-        <a href="#contact" data-v="contact">~/contact</a>
-        <!-- Not a route, and not a file yet either. soon.js answers the click in
-             the statusline rather than letting it 404. -->
-        <button type="button" class="soon" data-soon="resume.pdf: not available yet">~/resume.pdf</button>
+        <!-- Phone only. Four entries never fit one row at that width, so the
+             bar collapses to this prompt and nav.js prints the listing below. -->
+        <button type="button" id="navtoggle" aria-expanded="false" aria-controls="navlist">
+            <span class="pr">loren<em>@</em>portfolio : ~ $</span> ls<i class="cur"></i>
+        </button>
+
+        <!-- display:contents on wider screens, so these stay flex items of #nav
+             and the desktop row is unchanged. The ~/ prefixes drop on phones,
+             where the listing reads as ls output rather than paths. -->
+        <div id="navlist">
+            <a href="#home" data-v="home"><span class="pfx">~/</span>about</a>
+            <a href="#work" data-v="work"><span class="pfx">~/</span>work</a>
+            <a href="#contact" data-v="contact"><span class="pfx">~/</span>contact</a>
+            <!-- Not a route, and not a file yet either. soon.js answers the click
+                 in the statusline rather than letting it 404. -->
+            <button type="button" class="soon" data-soon="resume.pdf: not available yet"><span
+                    class="pfx">~/</span>resume.pdf</button>
+        </div>
     </nav>
 
     <main id="page">
@@ -102,6 +114,7 @@
     <script src="name.js"></script>
     <script src="github.js"></script>
     <script src="soon.js"></script>
+    <script src="nav.js"></script>
 </body>
 
 </html>
