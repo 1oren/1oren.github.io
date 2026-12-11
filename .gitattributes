@@ -1,1 +1,12 @@
 * text=auto eol=lf
+
+# Never let the rule above near these. Git's auto-detection would almost
+# certainly spot them as binary on its own, but "almost certainly" is not
+# what you want standing between a line-ending rewrite and a corrupt font.
+*.woff2 binary
+*.woff  binary
+*.ttf   binary
+*.otf   binary
+*.png   binary
+*.jpg   binary
+*.ico   binary

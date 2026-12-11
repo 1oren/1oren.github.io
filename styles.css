@@ -1,4 +1,100 @@
 /* ============================================================
+   JetBrains Mono — served from this repo, not from Google
+   The font used to come from fonts.googleapis.com, which handed
+   every visitor's IP address to Google before they had read a
+   word. Self-hosting removes that third party completely, and
+   costs nothing: the licence (SIL OFL 1.1, fonts/OFL.txt) allows
+   it, and it drops two DNS lookups, two TLS handshakes and a
+   render-blocking stylesheet from the critical path.
+
+   One file per subset covers every weight, because the webfont
+   is variable — which is why the same URL appears three times
+   below. The declarations mirror what Google served, so the
+   rendering is unchanged. Cyrillic and Vietnamese are left out:
+   the page has no text that would use them.
+   ============================================================ */
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(fonts/jetbrains-mono-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(fonts/jetbrains-mono-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(fonts/jetbrains-mono-greek.woff2) format('woff2');
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url(fonts/jetbrains-mono-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url(fonts/jetbrains-mono-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url(fonts/jetbrains-mono-greek.woff2) format('woff2');
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(fonts/jetbrains-mono-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(fonts/jetbrains-mono-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(fonts/jetbrains-mono-greek.woff2) format('woff2');
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF
+}
+
+/* ============================================================
    terminal — design tokens
    Monospace all the way down. One pink accent, one ink, a hard
    grid. No gradients, no blur, no glow: the restraint is the
@@ -911,6 +1007,99 @@ a.row:hover .desc {
 
 .form-note.ok {
     color: var(--accent)
+}
+
+/* Quieter than the form itself — it is a disclosure, not a field. Faint and
+   dotted, so it reads the way the .soon placeholders do rather than
+   competing with the live links above it. */
+.form-legal {
+    margin: var(--s2) 0 0;
+    max-width: none;
+    font-size: var(--t-xs);
+    line-height: 1.7;
+    color: var(--faint)
+}
+
+.form-legal a {
+    color: var(--faint);
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(var(--fg-rgb), .3);
+    transition: color .2s, border-color .2s
+}
+
+.form-legal a:hover {
+    color: var(--accent);
+    border-bottom-color: rgba(var(--accent-rgb), .5)
+}
+
+/* ============================================================
+   privacy — the one prose page
+   The site has no other running text, so this invents the least
+   it can: .k's uppercase key for the headings, the links idiom
+   for the links, and a measure a little tighter than .lede's.
+   ============================================================ */
+.doc {
+    max-width: 62ch
+}
+
+.doc h2 {
+    margin: var(--s4) 0 var(--s2);
+    font-size: var(--t-xs);
+    font-weight: 400;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent)
+}
+
+.doc h2:first-child {
+    margin-top: 0
+}
+
+.doc p {
+    margin: 0 0 var(--s2);
+    max-width: none;
+    font-size: var(--t-sm);
+    color: var(--dim)
+}
+
+.doc ul {
+    margin: 0 0 var(--s2);
+    padding: 0;
+    /* the dash below stands in for the bullet, so the list reads as output */
+    list-style: none;
+    font-size: var(--t-sm);
+    color: var(--dim)
+}
+
+.doc li {
+    position: relative;
+    margin-bottom: 6px;
+    padding-left: 2ch
+}
+
+.doc li::before {
+    content: "-";
+    position: absolute;
+    left: 0;
+    color: var(--accent)
+}
+
+.doc li b {
+    font-weight: 400;
+    color: var(--fg)
+}
+
+.doc a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(var(--accent-rgb), .42);
+    transition: color .2s, border-color .2s
+}
+
+.doc a:hover {
+    color: var(--accent-hi);
+    border-bottom-style: solid;
+    border-bottom-color: var(--accent-hi)
 }
 
 @media (max-width: 680px) {

@@ -8,9 +8,13 @@
     <meta name="theme-color" content="#09090b">
     <title>Loren's Portfolio</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <!-- The font is served from this repo now; nothing here reaches Google.
+         The @font-face rules live at the top of styles.css. Preloading the
+         latin subset starts it in parallel with the stylesheet instead of
+         waiting for the stylesheet to be parsed first. crossorigin is not
+         optional even same-origin: fonts are fetched anonymously, and
+         without it the browser downloads the file twice. -->
+    <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -150,7 +154,74 @@
 
                 <button type="submit" class="send">send message</button>
                 <p class="form-note" role="status" aria-live="polite"></p>
+                <!-- The notice belongs here, where the data is actually given,
+                     rather than only in a footer nobody reads. -->
+                <p class="form-legal">Your message is sent through Formspree and
+                    used only to reply. <a href="#privacy">privacy</a></p>
             </form>
+        </div>
+
+        <!-- Not in the nav: four entries already fill the bar, and this is
+             reached from the form, which is the only place the site asks for
+             anything. router.js routes it all the same. -->
+        <div class="view" id="v-privacy">
+            <p class="rev prompt"><u>loren@portfolio : ~ $</u> cat privacy.md</p>
+            <h1 class="rev">Privacy</h1>
+            <p class="rev role">What this site collects, and what it doesn't <em>&middot;</em> last
+                updated 11 Dec 2026</p>
+            <div class="rev doc">
+                <h2>the short version</h2>
+                <p>No analytics, no tracking, no cookies. The only thing this site collects is
+                    what you type into the contact form, and the only thing it is used for is
+                    replying to you.</p>
+
+                <h2>the contact form</h2>
+                <p>If you send a message, you give me your name, your email address, your
+                    company if you choose to fill that field in, and whatever you write. The
+                    company field is optional; the rest is what I need to reply.</p>
+                <p>The form posts to <a href="https://formspree.io/legal/privacy-policy/"
+                        target="_blank" rel="noreferrer">Formspree</a>, a form-handling service
+                    that forwards messages to my inbox. Your message passes through and is
+                    stored on their servers, which are in the United States, so sending the form
+                    means your message leaves the EU. I keep it in my inbox until I no longer
+                    need it.</p>
+                <p>I don't sell it, share it, or add you to a mailing list. There is no mailing
+                    list.</p>
+
+                <h2>what the page loads from elsewhere</h2>
+                <p>Opening this site makes your browser fetch a few things from other servers.
+                    Each of them can see your IP address and the usual request details, the way
+                    any web request works. None of them are given your name or anything you
+                    typed.</p>
+                <ul>
+                    <li><b>GitHub Pages</b> hosts the site.</li>
+                    <li><b>api.github.com</b> and
+                        <b>github-contributions-api.jogruber.de</b> supply the contribution
+                        graph and the last-pushed time on the home page.</li>
+                </ul>
+                <p>The typeface is served from this site rather than from Google Fonts, so
+                    loading a page sends nothing to Google.</p>
+
+                <h2>cookies</h2>
+                <p>None. The site sets no cookies and stores nothing in your browser.</p>
+
+                <h2>your rights</h2>
+                <p>If you are in the EU, the EEA or the UK, you can ask me what I hold about
+                    you, ask me to correct it, or ask me to delete it. In practice that means I
+                    delete your message from my inbox and from Formspree. Ask through the form,
+                    or reach me on <a href="https://github.com/1oren" target="_blank"
+                        rel="noreferrer">github</a> or <a
+                        href="https://www.linkedin.com/in/lorena-cenollari/" target="_blank"
+                        rel="noreferrer">linkedin</a>. You can also ask Formspree directly,
+                    through their <a href="https://formspree.io/legal/data-request"
+                        target="_blank" rel="noreferrer">data request page</a>.</p>
+                <p>You also have the right to complain to a data protection authority. In
+                    Greece that is the <a href="https://www.dpa.gr/en" target="_blank"
+                        rel="noreferrer">Hellenic Data Protection Authority</a>.</p>
+
+                <h2>changes</h2>
+                <p>If any of this changes, the date under the heading changes with it.</p>
+            </div>
         </div>
 
         <!-- The second column, 1100px and up; display:none below that, so

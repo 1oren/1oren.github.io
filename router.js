@@ -1,9 +1,12 @@
 (function () {
-    var names = ['home', 'work', 'contact'];
+    var names = ['home', 'work', 'contact', 'privacy'];
 
     /* What the statusline shows as the open buffer. Not just '~/' + name:
        home prints a file, so it gets the filename the prompt cats. */
-    var buffers = { home: '~/about.md', work: '~/work', contact: '~/contact' };
+    var buffers = {
+        home: '~/about.md', work: '~/work', contact: '~/contact',
+        privacy: '~/privacy.md'
+    };
 
     /* .pos is pos.js's now — it follows the scroll, not the route */
     var path = document.querySelector('#status .path');
@@ -14,7 +17,11 @@
 
         names.forEach(function (n) {
             document.getElementById('v-' + n).classList.toggle('active', n === h);
-            document.querySelector('#nav [data-v="' + n + '"]').classList.toggle('on', n === h);
+
+            /* privacy is routable but has no nav entry, so there is nothing to
+               mark for it — and on that view no entry is lit, which is right */
+            var link = document.querySelector('#nav [data-v="' + n + '"]');
+            if (link) link.classList.toggle('on', n === h);
         });
 
         /* statusline follows the view, the way it would in an editor */
