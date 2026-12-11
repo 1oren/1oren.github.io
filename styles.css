@@ -337,12 +337,6 @@ main {
 
 @media (max-width: 680px) {
 
-    /* no room for the path and a message side by side, so the message
-       takes the path's place for as long as it is up */
-    #status.busy .path {
-        display: none
-    }
-
     #status .hide-sm {
         display: none
     }
@@ -619,11 +613,19 @@ p:last-child {
     border-bottom: 0
 }
 
-/* the statusline answer, where vim would print a failed command.
-   flex: 0 0 auto so it keeps its full width and .gap collapses instead —
-   shrinking this is what wrapped the text out of the bar. */
+/* The statusline answer, where vim would print a failed command.
+   This is the only segment allowed to shrink — the others hold their
+   width, so a long message is never paid for by clipping the path. */
+#status .mode,
+#status .path,
+#status .r {
+    flex: 0 0 auto
+}
+
 #status .msg {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
     color: var(--accent);
     border-right: 0;
     opacity: 0;
@@ -632,6 +634,58 @@ p:last-child {
 
 #status .msg.on {
     opacity: 1
+}
+
+/* Two copies of the text. The second is taken out of flow at left:100%,
+   so the segment measures one copy wide, and each copy carries the gap
+   as padding — which makes translateX(-100%) land copy two exactly where
+   copy one began. That is what makes the loop seamless rather than
+   snapping back. soon.js sets the duration from the text width so the
+   speed is the same whatever the message says. */
+#status .msg i {
+    position: relative;
+    display: block;
+    font-style: normal;
+    white-space: nowrap
+}
+
+#status .msg b {
+    font-weight: inherit;
+    padding-right: 3ch
+}
+
+#status .msg b+b {
+    position: absolute;
+    top: 0;
+    left: 100%
+}
+
+#status .msg.scroll i {
+    animation: ticker 6s linear infinite
+}
+
+@keyframes ticker {
+    from {
+        transform: translateX(0)
+    }
+
+    to {
+        transform: translateX(-100%)
+    }
+}
+
+/* Reduced motion: no ticker. The message sits still instead, and on a
+   narrow screen the path steps aside so there is room to read it. */
+@media (prefers-reduced-motion: reduce) {
+    #status .msg.scroll i {
+        animation: none
+    }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 680px) {
+    #status.busy .path {
+        display: none
+    }
 }
 
 .sr-only {
