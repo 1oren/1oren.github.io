@@ -11,17 +11,23 @@
     var list = document.getElementById('navlist');
     if (!nav || !toggle || !list) return;
 
+    var root = document.documentElement;
+
     function setOpen(open) {
+        /* The panel hangs off a fixed bar, so the page flow knows nothing
+           about it and would sit underneath. scrollHeight, not offsetHeight:
+           the panel is collapsed to max-height 0 when shut, so its laid-out
+           height is zero while its content height is the number we want.
+
+           Set before the class, so both the panel's max-height and main's
+           padding have a definite value to animate toward rather than
+           snapping to it a frame later. */
+        if (open) root.style.setProperty('--menu-h', list.scrollHeight + 'px');
+
         nav.classList.toggle('open', open);
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 
-        /* The panel hangs off a fixed bar, so the page flow knows nothing
-           about it and would sit underneath. Measured once it is visible —
-           the class is already applied above, so offsetHeight is real — and
-           handed to the stylesheet, which pads main down by exactly that. */
-        document.documentElement.style.setProperty(
-            '--menu-h', open ? list.offsetHeight + 'px' : '0px'
-        );
+        if (!open) root.style.setProperty('--menu-h', '0px');
     }
 
     function isOpen() { return nav.classList.contains('open'); }

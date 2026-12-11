@@ -10,9 +10,6 @@
     --bg: #0b090d;
     --bg-rgb: 11, 9, 13;
     --panel: rgba(255, 255, 255, .025);
-    /* a step below ground, same magenta cast, for surfaces that should read
-       as sunk into the page rather than floating over it */
-    --bg-sunk: #050408;
 
     /* ink warmed off the old green-grey #d7d7d1 to sit under the pink */
     --fg: #d9d4d7;
@@ -1042,19 +1039,32 @@ p:last-child {
     }
 
     #navlist {
-        display: none;
+        display: block;
         position: absolute;
         top: 100%;
         left: 0;
         right: 0;
-        /* opaque and a step darker than the page, so the listing reads as a
-           surface of its own. No blur: nothing shows through it now. */
-        background: var(--bg-sunk);
-        border-bottom: 1px solid var(--line)
+        /* the page's own ground colour: the listing is part of the page,
+           not a sheet laid over it. No blur, nothing shows through. */
+        background: var(--bg);
+        /* collapsed rather than display:none, so the open and close can be
+           animated. nav.js supplies the real height as --menu-h. */
+        max-height: 0;
+        overflow: hidden;
+        /* transparent while shut, or a stray 1px line draws under the bar
+           even at zero height */
+        border-bottom: 1px solid transparent;
+        /* visibility keeps the links out of the tab order while shut; the
+           delay holds it until the collapse has finished */
+        visibility: hidden;
+        transition: max-height .26s var(--ease), visibility 0s linear .26s
     }
 
     #nav.open #navlist {
-        display: block
+        max-height: var(--menu-h, 70vh);
+        border-bottom-color: var(--line);
+        visibility: visible;
+        transition: max-height .26s var(--ease), visibility 0s
     }
 
     /* full-width rows at 47px, comfortably past the 44px both Apple and
@@ -1095,12 +1105,13 @@ p:last-child {
         display: none
     }
 
-    /* The listing pushes the page down rather than covering it. It is
-       absolutely positioned, so nav.js measures it once it is visible and
-       hands the height over as --menu-h; this is the only way the flow can
-       know about a panel hanging off a fixed bar. */
+    /* The listing pushes the page down rather than covering it. It hangs
+       off a fixed bar, so flow cannot see it; nav.js hands the height over
+       as --menu-h. Same duration and easing as the panel, so the page and
+       the listing move as one thing rather than two. */
     main {
-        padding-top: calc(92px + var(--menu-h, 0px))
+        padding-top: calc(92px + var(--menu-h, 0px));
+        transition: padding-top .26s var(--ease)
     }
 
     /* These stay text-sized on purpose: padding them out to 44px would drag
