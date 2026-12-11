@@ -665,10 +665,18 @@ p:last-child {
     padding-right: 3ch
 }
 
+/* Only drawn while the ticker is actually running. overflow clips at the
+   padding box, not the content box, so at rest the start of this copy
+   showed through the segment's 12px of right padding. */
 #status .msg b+b {
+    display: none;
     position: absolute;
     top: 0;
     left: 100%
+}
+
+#status .msg.scroll b+b {
+    display: block
 }
 
 #status .msg.scroll i {
