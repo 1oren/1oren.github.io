@@ -404,6 +404,37 @@ main {
     display: none
 }
 
+/* The clone side.js drops under the work listing, for every width where
+   #side is not on the page. This rule and the display:none in the 1100px
+   query below are exact complements, so one copy of the skills is visible
+   at any width and never both. */
+.m-skills {
+    margin-top: var(--s5);
+    padding-top: var(--s3);
+    border-top: 1px solid var(--line)
+}
+
+.m-skills dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 8ch 1fr;
+    /* roomier than the sidebar's 3px/16px: out here there is width to spend,
+       so nothing wraps the way "PyTorch, NumPy, pandas" does in 272px */
+    gap: 7px var(--s3);
+    align-content: start;
+    font-size: var(--t-sm)
+}
+
+.m-skills dt {
+    color: var(--accent);
+    white-space: nowrap
+}
+
+.m-skills dd {
+    margin: 0;
+    color: var(--dim)
+}
+
 @media (min-width: 1100px) {
     main {
         max-width: 1210px;
@@ -417,6 +448,12 @@ main {
 
     .view {
         grid-column: 1
+    }
+
+    /* the sidebar is back at this width, so the copy under work would be
+       the same list twice on one screen */
+    .m-skills {
+        display: none
     }
 
     #side {

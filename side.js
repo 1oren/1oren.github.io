@@ -11,6 +11,25 @@
         if (el) el.textContent = text;
     }
 
+    /* ---------- the skills block, repeated under work on narrow screens ----
+       #side is not rendered below 1100px, so the skills were simply absent
+       there. Keeping a second copy in the markup would mean two lists to
+       edit and one of them eventually being wrong, so the block is cloned
+       from the sidebar instead: one source, and the stylesheet decides which
+       copy is on screen. They cannot disagree. */
+
+    var skills = side.querySelector('[data-skills]');
+    var work = document.getElementById('v-work');
+
+    if (skills && work) {
+        var copy = skills.cloneNode(true);
+        /* so a second run could never pick the clone up as the original */
+        copy.removeAttribute('data-skills');
+        /* .rev puts it in the view's reveal sequence like everything else */
+        copy.className = 'rev m-skills';
+        work.appendChild(copy);
+    }
+
     /* ---------- local time in Epirus ---------- */
 
     var athens = null;
