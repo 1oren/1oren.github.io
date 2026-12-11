@@ -5,8 +5,8 @@
        home prints a file, so it gets the filename the prompt cats. */
     var buffers = { home: '~/about.md', work: '~/work', contact: '~/contact' };
 
+    /* .pos is pos.js's now — it follows the scroll, not the route */
     var path = document.querySelector('#status .path');
-    var pos = document.querySelector('#status .pos');
 
     function route() {
         var h = (location.hash || '#home').slice(1);
@@ -19,7 +19,6 @@
 
         /* statusline follows the view, the way it would in an editor */
         if (path) path.textContent = buffers[h] || ('~/' + h);
-        if (pos) pos.textContent = (names.indexOf(h) + 1) + ':1';
 
         window.scrollTo(0, 0);
     }
