@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#09090b">
+    <title>Loren — Design engineer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- boot.js types this out, then hands over to the page.
+         Any key or click skips it. -->
+    <div id="boot" aria-hidden="true">
+        <div id="boot-inner"></div>
+    </div>
+
+    <nav id="nav">
+        <a class="host" href="#home" aria-label="Home">loren<em>@</em>portfolio</a>
+        <a href="#home" data-v="home">~/about</a>
+        <a href="#work" data-v="work">~/work</a>
+        <a href="#contact" data-v="contact">~/contact</a>
+        <!-- a file, not a route: no data-v, so router.js leaves it alone and it
+             never picks up .on. Opens in a tab so the click visibly does something. -->
+        <a href="resume.pdf" target="_blank" rel="noreferrer">~/resume.pdf</a>
+    </nav>
+
+    <main id="page">
+
+        <!-- name.js reads this h1's textContent for the scramble, so it has to
+             stay a bare text node. The cursor lives outside it. -->
+        <div class="view" id="v-home">
+            <p class="rev prompt"><u>loren@portfolio : ~ $</u> cat about.md</p>
+            <h1 class="rev">Loren</h1>
+            <p class="rev role">design-engineer <em>·</em> building for the web <em>·</em> 2026</p>
+            <div class="rev">
+                <p class="lede">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam non illo similique
+                    blanditiis veritatis suscipit impedit natus deleniti quo quaerat.</p>
+                <p>Perferendis delectus corrupti voluptatem fuga dolorum alias nesciunt qui eos consectetur
+                    adipisicing elit sed do eiusmod tempor incididunt.</p>
+            </div>
+            <div class="rev links">
+                <span class="sh">$</span>
+                <a href="#work">cd ./work</a>
+                <a href="#contact">./contact --now</a>
+                <a href="resume.pdf" target="_blank" rel="noreferrer">open resume.pdf</a>
+            </div>
+            <!-- data-user is the github handle; the card hides itself if it is empty -->
+            <div class="rev" id="gh" data-user="1oren"></div>
+        </div>
+
+        <div class="view" id="v-work">
+            <p class="rev prompt"><u>loren@portfolio : ~ $</u> ls -l ./work</p>
+            <h1 class="rev">Work</h1>
+            <div class="rev panel">
+                <p class="k">3 entries <b>·</b> sorted by date</p>
+                <a class="row" href="#"><n>01</n><span class="name">SoWhereNow</span><span class="desc">events-platform
+                        · 2026</span></a>
+                <a class="row" href="#"><n>02</n><span class="name">project-two</span><span class="desc">web-app ·
+                        2026</span></a>
+                <a class="row" href="#"><n>03</n><span class="name">project-three</span><span class="desc">brand-site ·
+                        2025</span></a>
+            </div>
+        </div>
+
+        <div class="view" id="v-contact">
+            <p class="rev prompt"><u>loren@portfolio : ~ $</u> ./contact --now</p>
+            <h1 class="rev">Contact</h1>
+            <div class="rev">
+                <p class="lede">Open to freelance projects and good conversations.</p>
+            </div>
+            <div class="rev links">
+                <span class="sh">$</span>
+                <a href="mailto:hello@example.com">hello@example.com</a>
+                <a href="https://github.com/1oren" target="_blank" rel="noreferrer">github</a>
+                <a href="https://www.linkedin.com/in/lorena-cenollari/" target="_blank" rel="noreferrer">linkedin</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- router.js keeps .path and .pos in step with the active view -->
+    <div id="status" aria-hidden="true">
+        <span class="seg mode">Normal</span>
+        <span class="seg path">~/about.md</span>
+        <span class="seg gap"></span>
+        <span class="seg r hide-sm">utf-8</span>
+        <span class="seg r hide-sm">lf</span>
+        <span class="seg r pos">1:1</span>
+    </div>
+
+    <script src="boot.js"></script>
+    <script src="router.js"></script>
+    <script src="name.js"></script>
+    <script src="github.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,910 @@
+/* ============================================================
+   terminal — design tokens
+   Monospace all the way down. One pink accent, one ink, a hard
+   grid. No gradients, no blur, no glow: the restraint is the
+   whole point of the direction.
+   ============================================================ */
+:root {
+    /* Ground carries a faint magenta cast (#0b090d, not neutral #09090b) so the
+       pink reads as part of the scheme rather than stuck on top of grey. */
+    --bg: #0b090d;
+    --bg-rgb: 11, 9, 13;
+    --panel: rgba(255, 255, 255, .025);
+
+    /* ink warmed off the old green-grey #d7d7d1 to sit under the pink */
+    --fg: #d9d4d7;
+    --fg-rgb: 217, 212, 215;
+    --bright: #ffffff;
+    /* was .52/.30 — body copy fell under 4.5:1 and the second paragraph
+       effectively disappeared under the vignette */
+    --dim: rgba(var(--fg-rgb), .66);
+    --faint: rgba(var(--fg-rgb), .4);
+
+    --line: rgba(255, 255, 255, .11);
+    --line-soft: rgba(255, 255, 255, .06);
+
+    /* Accent. Every tint derives from --accent-rgb, so swapping the scheme
+       again is a one-line change rather than hunting nine hardcoded rgba(). */
+    --accent: #ffb3c7;
+    --accent-rgb: 255, 179, 199;
+    --accent-hi: #ffd4e0;
+    /* dark maroon-black for text sitting ON the accent */
+    --on-accent: #2a0d16;
+
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --t-hero: clamp(42px, 8.2vw, 80px);
+    --t-lede: 15px;
+    --t-body: 13.5px;
+    --t-sm: 12.5px;
+    --t-xs: 10.5px;
+
+    --s1: 8px;
+    --s2: 16px;
+    --s3: 24px;
+    --s4: 34px;
+    --s5: 50px;
+    --s6: 74px;
+
+    /* 820 left the 58ch measure floating in a wide empty rail; 740 lets the
+       text actually fill the column so the page reads centred, not left-stuck */
+    --rail: 740px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg)
+}
+
+body {
+    font: 400 var(--t-body)/1.7 var(--mono);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale
+}
+
+:where(a, button, [tabindex]):focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 3px
+}
+
+::selection {
+    background: rgba(var(--accent-rgb), .3);
+    color: #fff
+}
+
+/* scanlines — 1px on, 2px off. kept at .022 so it reads as texture
+   on a large flat field and disappears behind small text. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 3px)
+}
+
+/* a very slight corner falloff, so the field is not perfectly even */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(135% 105% at 50% 42%, transparent 62%, rgba(0, 0, 0, .3) 100%)
+}
+
+/* ============================================================
+   boot sequence
+   Replaces the purple orb: a terminal init that types itself out.
+   boot.js drives it and can be skipped with any key or click.
+   ============================================================ */
+#boot {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    transition: opacity .42s ease, visibility .42s ease
+}
+
+#boot.done {
+    opacity: 0;
+    visibility: hidden
+}
+
+#boot-inner {
+    width: min(560px, 86vw);
+    font-size: var(--t-sm);
+    line-height: 1.85
+}
+
+#boot .l {
+    display: flex;
+    gap: 10px;
+    white-space: pre;
+    opacity: 0
+}
+
+#boot .l.in {
+    opacity: 1
+}
+
+#boot .l b {
+    flex-shrink: 0;
+    font-weight: 400;
+    color: var(--accent)
+}
+
+#boot .l u {
+    text-decoration: none;
+    color: var(--dim)
+}
+
+#boot .l.cmd {
+    margin-bottom: var(--s2);
+    color: var(--bright)
+}
+
+#boot .l.cmd b {
+    color: var(--dim)
+}
+
+#boot .cur {
+    display: inline-block;
+    width: 7px;
+    height: 14px;
+    vertical-align: -2px;
+    background: var(--accent);
+    animation: blink 1.05s steps(1) infinite
+}
+
+#boot .bar {
+    margin-top: var(--s3);
+    height: 2px;
+    background: var(--line);
+    overflow: hidden
+}
+
+#boot .bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width .3s linear
+}
+
+@keyframes blink {
+
+    0%,
+    49% {
+        opacity: 1
+    }
+
+    50%,
+    100% {
+        opacity: 0
+    }
+}
+
+/* ============================================================
+   chrome — nav
+   ============================================================ */
+#nav {
+    position: fixed;
+    z-index: 4;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 10px max(var(--s3), 4vw);
+    border-bottom: 1px solid var(--line);
+    background: rgba(var(--bg-rgb), .88);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-size: var(--t-sm);
+    opacity: 0;
+    transition: opacity .7s ease .15s
+}
+
+.show #nav {
+    opacity: 1
+}
+
+#nav a {
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    color: var(--dim);
+    text-decoration: none;
+    transition: color .2s, border-color .2s, background .2s
+}
+
+#nav a:hover {
+    color: var(--fg)
+}
+
+#nav a.on {
+    color: var(--accent);
+    border-color: rgba(var(--accent-rgb), .34);
+    background: rgba(var(--accent-rgb), .08)
+}
+
+#nav .host {
+    margin-right: auto;
+    color: var(--faint);
+    font-size: var(--t-xs);
+    letter-spacing: .1em;
+    text-transform: uppercase
+}
+
+#nav .host em {
+    font-style: normal;
+    color: var(--accent)
+}
+
+/* The prompt doubles as the link back to ~. #nav a would inset it by its own
+   padding, so zero that out and it sits exactly where the plain span did;
+   it still picks up the colour shift from #nav a:hover. */
+#nav a.host {
+    padding-left: 0;
+    padding-right: 0
+}
+
+/* ============================================================
+   page
+   ============================================================ */
+main {
+    position: relative;
+    z-index: 1;
+    max-width: var(--rail);
+    margin: 0 auto;
+    /* bottom clears the fixed status bar */
+    padding: clamp(104px, 16vh, 150px) max(var(--s3), 4vw) calc(var(--s6) + 40px)
+}
+
+/* ============================================================
+   status bar
+   A vim/tmux statusline pinned to the bottom. It earns its place
+   twice: the page was ending in ~400px of dead air, and a bottom
+   rail is the one piece of chrome this direction was missing.
+   ============================================================ */
+#status {
+    position: fixed;
+    z-index: 4;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: stretch;
+    height: 26px;
+    border-top: 1px solid var(--line);
+    background: rgba(var(--bg-rgb), .92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-size: var(--t-xs);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    opacity: 0;
+    transition: opacity .7s ease .25s
+}
+
+.show #status {
+    opacity: 1
+}
+
+#status .seg {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border-right: 1px solid var(--line-soft)
+}
+
+#status .mode {
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    border-right: 0
+}
+
+#status .path {
+    color: var(--fg)
+}
+
+#status .gap {
+    flex: 1;
+    border-right: 0
+}
+
+#status .r {
+    border-right: 0;
+    border-left: 1px solid var(--line-soft)
+}
+
+@media (max-width: 680px) {
+
+    #status .hide-sm {
+        display: none
+    }
+}
+
+.view {
+    display: none
+}
+
+.view.active {
+    display: block
+}
+
+.rev {
+    opacity: 0
+}
+
+.show .view.active .rev {
+    animation: rise .5s var(--ease) both
+}
+
+.show .view.active .rev:nth-child(2) {
+    animation-delay: .05s
+}
+
+.show .view.active .rev:nth-child(3) {
+    animation-delay: .1s
+}
+
+.show .view.active .rev:nth-child(4) {
+    animation-delay: .15s
+}
+
+.show .view.active .rev:nth-child(5) {
+    animation-delay: .2s
+}
+
+.show .view.active .rev:nth-child(6) {
+    animation-delay: .25s
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+/* the shell line above each heading, e.g.  loren@portfolio : ~ $ whoami */
+.prompt {
+    margin: 0 0 var(--s2);
+    font-size: var(--t-sm);
+    color: var(--accent)
+}
+
+.prompt u {
+    text-decoration: none;
+    color: var(--faint)
+}
+
+h1 {
+    margin: 0 0 var(--s1);
+    font: 700 var(--t-hero)/1 var(--mono);
+    letter-spacing: -.05em;
+    color: var(--bright)
+}
+
+/* Caret left by name.js after the name types itself out. A short underscore
+   on the baseline rather than a full block, which is what cmd actually draws.
+   inline-block with no content baselines on its bottom edge, so it sits
+   exactly on the text baseline. */
+h1 .caret {
+    display: inline-block;
+    width: .5em;
+    height: .11em;
+    margin-left: .1em;
+    vertical-align: baseline;
+    background: var(--accent)
+}
+
+/* solid while typing; starts blinking only once the line is finished */
+h1 .caret.blink {
+    animation: caret 1.06s steps(1) infinite
+}
+
+@keyframes caret {
+
+    0%,
+    54% {
+        opacity: 1
+    }
+
+    55%,
+    100% {
+        opacity: 0
+    }
+}
+
+.role {
+    margin: 0 0 var(--s4);
+    font-size: var(--t-sm);
+    color: var(--dim)
+}
+
+.role em {
+    font-style: normal;
+    color: var(--accent)
+}
+
+.lede {
+    margin: 0 0 var(--s2);
+    max-width: 58ch;
+    font-size: var(--t-lede);
+    line-height: 1.68;
+    color: #eaeae4
+}
+
+p {
+    margin: 0 0 var(--s2);
+    max-width: 64ch;
+    color: var(--dim)
+}
+
+p:last-child {
+    margin-bottom: 0
+}
+
+.k {
+    margin: 0 0 var(--s2);
+    font-size: var(--t-xs);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--faint)
+}
+
+/* ---------- panel: a bordered block, the one container idiom ---------- */
+.panel {
+    margin-top: var(--s5);
+    border: 1px solid var(--line)
+}
+
+.panel > .k {
+    margin: 0;
+    /* .k is a <p>, so the global p{max-width:64ch} was clipping this header's
+       background short of the panel edge */
+    max-width: none;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--dim)
+}
+
+.panel > .k b {
+    font-weight: 400;
+    color: var(--accent)
+}
+
+/* ---------- rows ---------- */
+.row {
+    display: grid;
+    /* 5ch holds "  01" and the "> 01" hover state at the same width, so the
+       name column never shifts when the caret appears */
+    grid-template-columns: 5ch 1fr auto;
+    align-items: center;
+    gap: var(--s2);
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--line-soft);
+    color: inherit;
+    text-decoration: none;
+    font-size: var(--t-body);
+    transition: background .18s, color .18s
+}
+
+.row:last-child {
+    border-bottom: 0
+}
+
+.row n {
+    color: rgba(var(--accent-rgb), .66);
+    font-size: var(--t-sm)
+}
+
+.row .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.row .desc {
+    color: var(--faint);
+    font-size: var(--t-sm);
+    text-align: right
+}
+
+.row:hover {
+    background: rgba(var(--accent-rgb), .07);
+    color: var(--bright)
+}
+
+/* the caret only appears on hover, so the column never reflows */
+.row n::before {
+    content: "  ";
+    white-space: pre
+}
+
+.row:hover n::before {
+    content: "> ";
+    color: var(--accent)
+}
+
+.row:hover .desc {
+    color: var(--dim)
+}
+
+/* ---------- links ---------- */
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s1) var(--s3);
+    margin-top: var(--s4);
+    font-size: var(--t-sm)
+}
+
+.links .sh {
+    color: var(--faint)
+}
+
+.links a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(var(--accent-rgb), .42);
+    padding-bottom: 2px;
+    transition: border-color .2s, color .2s
+}
+
+.links a:hover {
+    color: var(--accent-hi);
+    border-bottom-style: solid;
+    border-bottom-color: var(--accent-hi)
+}
+
+/* ============================================================
+   github activity
+   Same markup github.js already emits; retuned to the accent ramp
+   and squared off, since rounded cells read soft here.
+   ============================================================ */
+.gh-activity {
+    --gh-accent: var(--accent);
+    /* with a sparse year, .055 empties massed into a grey slab that dominated
+       the lower page. at .032 the block recedes and the lit cells carry it */
+    --gh-empty: rgba(255, 255, 255, .032);
+    --gh-scrim: transparent;
+    position: relative;
+    margin-top: var(--s5);
+    padding-top: var(--s3);
+    max-width: 100%;
+    border-top: 1px solid var(--line)
+}
+
+.gh-heading {
+    margin: 0 0 var(--s2);
+    max-width: none;
+    font-size: var(--t-xs);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--faint)
+}
+
+.gh-grid {
+    position: relative
+}
+
+.gh-months {
+    display: flex;
+    justify-content: flex-start
+}
+
+.gh-month {
+    position: relative;
+    flex-shrink: 0;
+    height: 14px
+}
+
+.gh-month span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 9.5px;
+    line-height: 1;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--faint)
+}
+
+.gh-weeks {
+    display: flex;
+    justify-content: flex-start;
+    overflow: hidden
+}
+
+.gh-week {
+    display: flex;
+    flex-direction: column
+}
+
+.gh-cell {
+    flex-shrink: 0;
+    border-radius: 1px;
+    background: var(--gh-empty)
+}
+
+.gh-cell i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 1px;
+    background: var(--gh-accent)
+}
+
+.gh-cell i[data-level="0"] {
+    opacity: 0
+}
+
+/* lifted from .30/.52/.76 — pink is softer than the acid green this ramp was
+   cut for, and level 1 was disappearing into the empty cells */
+.gh-cell i[data-level="1"] {
+    opacity: .4
+}
+
+.gh-cell i[data-level="2"] {
+    opacity: .62
+}
+
+.gh-cell i[data-level="3"] {
+    opacity: .83
+}
+
+.gh-cell i[data-level="4"] {
+    opacity: 1
+}
+
+.gh-tip {
+    position: fixed;
+    z-index: 50;
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: #131016;
+    color: var(--fg);
+    font-size: 11px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 8px));
+    transition: opacity .12s ease
+}
+
+.gh-tip.on {
+    opacity: 1
+}
+
+.gh-repos {
+    margin-top: var(--s3)
+}
+
+.gh-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    width: 100%;
+    margin: 0;
+    padding: 12px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: none;
+    color: var(--dim);
+    font: inherit;
+    font-size: var(--t-sm);
+    text-align: left;
+    cursor: pointer;
+    transition: color .2s
+}
+
+.gh-summary:hover {
+    color: var(--accent)
+}
+
+.gh-summary-right {
+    display: flex;
+    align-items: center;
+    gap: var(--s2)
+}
+
+.gh-stack {
+    display: flex;
+    align-items: center;
+    transition: opacity .25s ease
+}
+
+.gh-repos.open .gh-stack {
+    opacity: 0
+}
+
+.gh-stack .gh-avatar {
+    margin-left: -8px;
+    box-shadow: 0 0 0 2px var(--bg)
+}
+
+.gh-stack .gh-avatar:first-child {
+    margin-left: 0
+}
+
+.gh-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    border-radius: 0;
+    background: #1f1a22;
+    color: var(--dim);
+    font-size: 10px;
+    text-transform: uppercase
+}
+
+.gh-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+    transition: filter .25s
+}
+
+.gh-row:hover .gh-avatar img {
+    filter: none
+}
+
+.gh-chev {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: var(--faint);
+    transition: transform .4s var(--ease)
+}
+
+.gh-repos.open .gh-chev {
+    transform: rotate(180deg)
+}
+
+.gh-list {
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    opacity: 0;
+    transition: height .42s var(--ease), opacity .26s ease
+}
+
+.gh-repos.open .gh-list {
+    opacity: 1;
+    transition-delay: 0s, .06s
+}
+
+.gh-row {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    padding: 11px 0;
+    border-top: 1px solid var(--line-soft);
+    color: var(--fg);
+    font-size: var(--t-sm);
+    text-decoration: none;
+    transition: color .2s, padding-left .25s var(--ease)
+}
+
+.gh-row:hover {
+    padding-left: var(--s1);
+    color: var(--accent)
+}
+
+.gh-row-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.gh-row-count {
+    color: var(--faint);
+    font-size: var(--t-sm);
+    font-variant-numeric: tabular-nums
+}
+
+/* ============================================================
+   narrow
+   ============================================================ */
+@media (max-width: 680px) {
+    :root {
+        --t-body: 13px
+    }
+
+    #nav {
+        gap: 0;
+        padding: 8px 14px;
+        font-size: 11.5px
+    }
+
+    #nav .host {
+        display: none
+    }
+
+    #nav a {
+        padding: 4px 7px
+    }
+
+    main {
+        padding-top: 92px
+    }
+
+    .row {
+        grid-template-columns: 5ch 1fr;
+        row-gap: 2px
+    }
+
+    .row .desc {
+        grid-column: 2;
+        text-align: left
+    }
+}
+
+/* ============================================================
+   reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important
+    }
+
+    .rev,
+    .show .view.active .rev {
+        opacity: 1;
+        animation: none;
+        transform: none
+    }
+
+    /* the caret stays visible, it just stops flashing */
+    #boot .cur,
+    h1 .caret,
+    h1 .caret.blink {
+        animation: none;
+        opacity: 1
+    }
+
+    .gh-tip {
+        opacity: 0
+    }
+
+    .gh-tip.on {
+        opacity: 1
+    }
+}

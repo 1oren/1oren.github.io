@@ -1,0 +1,10 @@
+# Windows / macOS folder cruft
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+
+# editor
+.vscode/
+.idea/
+*.swp
