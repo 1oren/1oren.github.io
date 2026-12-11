@@ -896,22 +896,47 @@ p:last-child {
         --t-body: 13px
     }
 
+    /* Four items now, and ~/resume.pdf is the longest of them. Rather than
+       let the row overflow on a narrow phone, it scrolls sideways: every
+       item keeps its full label and nothing is ever clipped off-screen
+       without a way to reach it. Scrollbar hidden; the bar is 52px tall,
+       so it reads as a header rather than a strip. */
     #nav {
         gap: 0;
-        padding: 8px 14px;
-        font-size: 11.5px
+        padding: 4px 10px;
+        font-size: 11.5px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none
+    }
+
+    #nav::-webkit-scrollbar {
+        display: none
     }
 
     #nav .host {
         display: none
     }
 
-    #nav a {
-        padding: 4px 7px
+    /* 16px of text + 28px of padding = a 44px target, which is the floor
+       Apple and Google both give for something you hit with a thumb. */
+    #nav a,
+    #nav .soon {
+        flex: 0 0 auto;
+        padding: 14px 8px;
+        white-space: nowrap
     }
 
     main {
         padding-top: 92px
+    }
+
+    /* These stay text-sized on purpose: padding them out to 44px would drag
+       the dashed underline away from the words it belongs to. Widening the
+       row gap instead buys separation without breaking the affordance. */
+    .links {
+        gap: 15px var(--s3)
     }
 
     .row {
