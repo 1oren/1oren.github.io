@@ -581,6 +581,59 @@ p:last-child {
 }
 
 /* ============================================================
+   placeholders
+   resume.pdf and the email address do not exist yet. These read as
+   inert on purpose — faint, dotted rather than dashed, and not the
+   accent colour the live links use. soon.js prints the reason into
+   the statusline when one is clicked.
+   ============================================================ */
+.soon {
+    font: inherit;
+    vertical-align: baseline;
+    background: none;
+    border: 0;
+    border-bottom: 1px dotted rgba(var(--fg-rgb), .24);
+    padding: 0 0 2px;
+    color: var(--faint);
+    cursor: not-allowed;
+    transition: color .2s, border-color .2s
+}
+
+.soon:hover {
+    color: var(--dim);
+    border-bottom-color: rgba(var(--fg-rgb), .4)
+}
+
+#nav .soon {
+    padding: 4px 10px;
+    border-bottom: 0
+}
+
+/* the statusline answer, where vim would print a failed command */
+#status .msg {
+    color: var(--accent);
+    border-right: 0;
+    opacity: 0;
+    transition: opacity .2s
+}
+
+#status .msg.on {
+    opacity: 1
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0
+}
+
+/* ============================================================
    github activity
    Same markup github.js already emits; retuned to the accent ramp
    and squared off, since rounded cells read soft here.

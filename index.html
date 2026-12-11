@@ -28,9 +28,9 @@
         <a href="#home" data-v="home">~/about</a>
         <a href="#work" data-v="work">~/work</a>
         <a href="#contact" data-v="contact">~/contact</a>
-        <!-- a file, not a route: no data-v, so router.js leaves it alone and it
-             never picks up .on. Opens in a tab so the click visibly does something. -->
-        <a href="resume.pdf" target="_blank" rel="noreferrer">~/resume.pdf</a>
+        <!-- Not a route, and not a file yet either. soon.js answers the click in
+             the statusline rather than letting it 404. -->
+        <button type="button" class="soon" data-soon="resume.pdf: not available yet">~/resume.pdf</button>
     </nav>
 
     <main id="page">
@@ -50,7 +50,8 @@
                 <span class="sh">$</span>
                 <a href="#work">cd ./work</a>
                 <a href="#contact">./contact --now</a>
-                <a href="resume.pdf" target="_blank" rel="noreferrer">open resume.pdf</a>
+                <button type="button" class="soon" data-soon="resume.pdf: not available yet">open
+                    resume.pdf</button>
             </div>
             <!-- data-user is the github handle; the card hides itself if it is empty -->
             <div class="rev" id="gh" data-user="1oren"></div>
@@ -78,7 +79,7 @@
             </div>
             <div class="rev links">
                 <span class="sh">$</span>
-                <a href="mailto:hello@example.com">hello@example.com</a>
+                <button type="button" class="soon" data-soon="email: not set up yet">email</button>
                 <a href="https://github.com/1oren" target="_blank" rel="noreferrer">github</a>
                 <a href="https://www.linkedin.com/in/lorena-cenollari/" target="_blank" rel="noreferrer">linkedin</a>
             </div>
@@ -100,6 +101,7 @@
     <script src="router.js"></script>
     <script src="name.js"></script>
     <script src="github.js"></script>
+    <script src="soon.js"></script>
 </body>
 
 </html>
