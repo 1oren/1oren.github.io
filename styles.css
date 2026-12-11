@@ -567,6 +567,23 @@ p:last-child {
     color: var(--dim)
 }
 
+/* A row is a <button> until the project it names is actually posted. Only
+   what a button brings with it is reset here — the grid, padding, colours
+   and hover above all still apply, so the two states look identical and
+   the markup swaps back to <a class="row" href="..."> with no restyling.
+   border-bottom is left alone so .row:last-child still wins. */
+button.row {
+    width: 100%;
+    font-family: inherit;
+    letter-spacing: inherit;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    background: none;
+    text-align: left;
+    cursor: not-allowed
+}
+
 /* ---------- links ---------- */
 .links {
     display: flex;
