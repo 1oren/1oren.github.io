@@ -74,14 +74,18 @@
             <p class="rev prompt"><u>loren@portfolio : ~ $</u> ls -l ./work</p>
             <h1 class="rev">Work</h1>
             <div class="rev panel">
-                <p class="k">3 entries</p>
+                <p class="k">7 entries</p>
                 <!-- Plain divs: nothing to click until something is posted.
                      Each becomes <a class="row" href="..."> with a .name and a
                      .desc when it goes up, and the hover state comes back with
-                     it. -->
+                     it. Keep the count above in step with the rows. -->
                 <div class="row"><n>01</n><span class="name pending">not posted yet</span></div>
                 <div class="row"><n>02</n><span class="name pending">not posted yet</span></div>
                 <div class="row"><n>03</n><span class="name pending">not posted yet</span></div>
+                <div class="row"><n>04</n><span class="name pending">not posted yet</span></div>
+                <div class="row"><n>05</n><span class="name pending">not posted yet</span></div>
+                <div class="row"><n>06</n><span class="name pending">not posted yet</span></div>
+                <div class="row"><n>07</n><span class="name pending">not posted yet</span></div>
             </div>
         </div>
 
@@ -97,10 +101,57 @@
                 <a href="https://github.com/1oren" target="_blank" rel="noreferrer">github</a>
                 <a href="https://www.linkedin.com/in/lorena-cenollari/" target="_blank" rel="noreferrer">linkedin</a>
             </div>
-        </div>
 
-        <!-- Outside the views, so it sits under whichever one is open. -->
-        <p class="idle" aria-hidden="true"><u>loren@portfolio : ~ $</u><i></i></p>
+            <!-- There is no server behind this page, so the form posts to the
+                 Formspree address in data-endpoint, which forwards it on as
+                 mail. Changing mailboxes, or moving off Formspree, is this one
+                 attribute — form.js only needs somewhere that takes a JSON POST
+                 and answers 2xx. Emptied, it says so rather than swallowing a
+                 message. -->
+            <form class="rev form" id="contact-form" novalidate
+                  data-endpoint="https://formspree.io/f/mrpkpanj">
+                <p class="form-head"><b>get in touch</b><em>&middot;</em>Send a message and I'll get
+                    back to you.</p>
+
+                <div class="pair">
+                    <div class="field">
+                        <label for="f-name">name</label>
+                        <input id="f-name" name="name" type="text" required maxlength="80"
+                               autocomplete="name" placeholder="your name">
+                        <p class="err">name: required</p>
+                    </div>
+                    <div class="field">
+                        <label for="f-email">email</label>
+                        <input id="f-email" name="email" type="email" required maxlength="120"
+                               autocomplete="email" placeholder="you@domain.com">
+                        <p class="err">email: not a valid address</p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="f-company">company <em>(optional)</em></label>
+                    <input id="f-company" name="company" type="text" maxlength="80"
+                           autocomplete="organization" placeholder="who are you working for?">
+                </div>
+
+                <div class="field">
+                    <label for="f-message">message</label>
+                    <textarea id="f-message" name="message" rows="6" required maxlength="2000"
+                              placeholder="tell me about your project..."></textarea>
+                    <p class="err">message: required</p>
+                </div>
+
+                <!-- Bots fill every field they find. A visitor never sees this
+                     one, so anything in it is a bot, and the send is dropped. -->
+                <div class="hp" aria-hidden="true">
+                    <label for="f-site">leave this empty</label>
+                    <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <button type="submit" class="send">send message</button>
+                <p class="form-note" role="status" aria-live="polite"></p>
+            </form>
+        </div>
 
         <!-- The second column, 1100px and up; display:none below that, so
              phones never see it. No university or department here: the role
@@ -169,6 +220,8 @@
     <script src="soon.js"></script>
     <script src="nav.js"></script>
     <script src="side.js"></script>
+    <script src="form.js"></script>
+    <script src="cursor.js"></script>
     <script src="keys.js"></script>
 </body>
 

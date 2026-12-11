@@ -296,29 +296,6 @@ main {
     }
 }
 
-/* the page ends in a live prompt instead of white space, so the room under
-   the content reads as an idle terminal rather than a gap */
-.idle {
-    margin: var(--s5) 0 0;
-    max-width: none;
-    font-size: var(--t-sm);
-    color: var(--faint)
-}
-
-.idle u {
-    text-decoration: none
-}
-
-.idle i {
-    display: inline-block;
-    width: 7px;
-    height: 14px;
-    margin-left: 4px;
-    vertical-align: -2px;
-    background: var(--accent);
-    animation: blink 1.05s steps(1) infinite
-}
-
 /* ============================================================
    second column — desktop only
    Below 1100px none of this applies and the page is the single
@@ -342,8 +319,7 @@ main {
         align-content: center
     }
 
-    .view,
-    .idle {
+    .view {
         grid-column: 1
     }
 
@@ -360,10 +336,10 @@ main {
        way .gh-activity is separated from the page */
     #side section+section {
         margin-top: var(--s4);
-        /* pulled back out through #side's padding so the rule meets the
-           divider instead of floating clear of it */
-        margin-left: calc(var(--s4) * -1);
-        padding: var(--s3) 0 0 var(--s4);
+        /* the rule starts at the column's content edge rather than at the
+           divider, so it clears the divider the same way .gh-activity's rule
+           clears it from the other side */
+        padding-top: var(--s3);
         border-top: 1px solid var(--line)
     }
 
@@ -758,6 +734,200 @@ a.row:hover .desc {
     color: var(--accent-hi);
     border-bottom-style: solid;
     border-bottom-color: var(--accent-hi)
+}
+
+/* ============================================================
+   contact form
+   The one place on the site that takes input, so it borrows the
+   idioms already here rather than inventing: .gh-activity's rule
+   to separate it from the links above, the sidebar's accent keys
+   for the labels, and #status .mode's solid accent for the single
+   button that actually commits something. Square corners, 1px
+   borders, nothing that glows.
+   ============================================================ */
+.form {
+    margin-top: var(--s5);
+    padding-top: var(--s3);
+    max-width: var(--rail);
+    border-top: 1px solid var(--line)
+}
+
+/* The section key and its line of copy share a row, split by the same accent
+   middot the role line under the name uses. One line, so the form starts
+   right under the rule instead of after a stack of two headers. */
+.form-head {
+    margin: 0 0 var(--s4);
+    max-width: none;
+    font-size: var(--t-sm);
+    color: var(--dim)
+}
+
+/* the .k treatment, inline: this is the label half of the line */
+.form-head b {
+    font-weight: 400;
+    font-size: var(--t-xs);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--faint)
+}
+
+.form-head em {
+    /* margin rather than spaces in the markup, so the gap doesn't collapse
+       when the line wraps on a phone */
+    margin: 0 .7em;
+    font-style: normal;
+    color: var(--accent)
+}
+
+/* name and email share a row on anything wider than a phone; the
+   collapse to one column lives in the narrow query further down */
+.pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s3)
+}
+
+.field {
+    margin-bottom: var(--s3)
+}
+
+.field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: var(--t-xs);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent)
+}
+
+.field label em {
+    font-style: normal;
+    color: var(--faint)
+}
+
+.field input,
+.field textarea {
+    display: block;
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--fg);
+    /* font:inherit first, so the shorthand doesn't reset the family back
+       to the UA's form default before the size lands */
+    font: inherit;
+    font-size: var(--t-sm);
+    line-height: 1.65;
+    /* the block cursor the rest of the page draws, where it's really one */
+    caret-color: var(--accent);
+    transition: border-color .2s, background .2s
+}
+
+.field textarea {
+    min-height: 148px;
+    /* horizontal dragging would break it out of the column */
+    resize: vertical
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: rgba(var(--fg-rgb), .28)
+}
+
+.field input:hover,
+.field textarea:hover {
+    border-color: rgba(255, 255, 255, .2)
+}
+
+.field input:focus,
+.field textarea:focus {
+    outline: 0;
+    border-color: var(--accent);
+    background: rgba(var(--accent-rgb), .045)
+}
+
+/* Errors are only shown after a send has been attempted — form.js adds
+   .bad — so nothing turns red while someone is still typing. */
+.field .err {
+    display: none;
+    margin: 6px 0 0;
+    max-width: none;
+    font-size: var(--t-xs);
+    color: var(--accent)
+}
+
+.field.bad .err {
+    display: block
+}
+
+.field.bad input,
+.field.bad textarea {
+    border-color: rgba(var(--accent-rgb), .5)
+}
+
+/* The honeypot: off-screen rather than display:none, since some bots skip
+   fields they can tell are hidden. aria-hidden and tabindex keep it away
+   from anyone real. */
+.hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden
+}
+
+.send {
+    display: block;
+    width: 100%;
+    margin-top: var(--s1);
+    padding: 14px 16px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 500 var(--t-sm)/1 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, opacity .2s
+}
+
+.send:hover {
+    background: var(--accent-hi);
+    border-color: var(--accent-hi)
+}
+
+.send[disabled] {
+    opacity: .5;
+    cursor: default
+}
+
+.form-note {
+    margin: var(--s2) 0 0;
+    max-width: none;
+    min-height: 1.7em;
+    font-size: var(--t-sm);
+    color: var(--dim)
+}
+
+.form-note.ok {
+    color: var(--accent)
+}
+
+@media (max-width: 680px) {
+
+    /* two 1fr columns at phone width give each field about 20 characters,
+       which is narrower than the addresses people type into them */
+    .pair {
+        grid-template-columns: 1fr;
+        gap: 0
+    }
+
+    /* Safari zooms the page on focus for anything under 16px, and never
+       zooms back out. The rest of the form stays at --t-sm. */
+    .field input,
+    .field textarea {
+        font-size: 16px
+    }
 }
 
 /* ============================================================
@@ -1339,7 +1509,6 @@ a.row:hover .desc {
 
     /* the caret stays visible, it just stops flashing */
     #boot .cur,
-    .idle i,
     h1 .caret,
     h1 .caret.blink {
         animation: none;
@@ -1358,6 +1527,87 @@ a.row:hover .desc {
        would flick through all eleven frames in a hundredth of a second,
        which is the one thing this query exists to prevent. */
     #side .rain {
+        animation: none
+    }
+}
+
+/* ============================================================
+   block cursor — mouse only
+   The pointer becomes the same cell-sized block the boot screen
+   and the name caret draw, so the mouse belongs to the terminal
+   instead of sitting on top of one. Hollow at rest, so it never
+   covers the word it is pointing at; filled over anything that
+   can be clicked; a thin caret over the form, where you need to
+   aim between two characters.
+
+   The native arrow is only given up once cursor.js is running
+   and has checked for a real mouse — the class comes from the
+   script, never from the stylesheet. No JS, no pointer, or a
+   touchscreen, and the ordinary cursor stays exactly as it was.
+   ============================================================ */
+@media (hover: hover) and (pointer: fine) {
+
+    /* the universal half needs body for the specificity to beat the
+       cursor:pointer already set on buttons, rows and .send */
+    body.cursor-on,
+    body.cursor-on * {
+        cursor: none
+    }
+}
+
+#cursor {
+    position: fixed;
+    /* above everything that can be on screen — the boot overlay at 20 and
+       the contributions tooltip at 50 included. The one thing that is never
+       allowed to go behind something is the pointer. */
+    z-index: 60;
+    top: 0;
+    left: 0;
+    width: 9px;
+    height: 18px;
+    /* centred on the real pointer, so what you aim with is what you hit */
+    margin: -9px 0 0 -5px;
+    border: 1px solid var(--accent);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .15s, width .1s, height .1s, margin .1s, background .15s, border-color .15s
+}
+
+/* up only once the mouse has actually moved; down again when it leaves
+   the window, so a cursor is never left parked on a page nobody is on */
+#cursor.on {
+    opacity: 1
+}
+
+/* anything clickable fills it in — the terminal equivalent of a pointer */
+#cursor.hot {
+    background: var(--accent-hi);
+    border-color: var(--accent-hi)
+}
+
+/* over an input the block would hide the character you are aiming past */
+#cursor.text {
+    width: 2px;
+    height: 20px;
+    margin: -10px 0 0 -1px;
+    background: var(--accent);
+    border-color: var(--accent)
+}
+
+/* A real terminal caret only flashes while nothing is happening. cursor.js
+   adds this after a second of stillness and takes it off on the next move,
+   so the blink never competes with the pointer actually being used. */
+#cursor.idle {
+    animation: blink 1.05s steps(1) infinite
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #cursor {
+        transition: none
+    }
+
+    #cursor.idle {
         animation: none
     }
 }
