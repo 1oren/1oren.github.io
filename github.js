@@ -211,8 +211,9 @@
 
                     week.forEach(function (day) {
                         var cell = el('div', 'gh-cell', col);
-                        cell.style.width = CELL + 'px';
-                        cell.style.height = CELL + 'px';
+                        /* no inline size: the stylesheet lets the columns share
+                           the width, and CELL is only the minimum measure()
+                           counts with */
 
                         // colour lives in the stylesheet, keyed off this attribute
                         el('i', null, cell).setAttribute('data-level', day.level);
@@ -225,7 +226,6 @@
 
                 toMonthLabels(visible).forEach(function (month) {
                     var slot = el('div', 'gh-month', monthsRow);
-                    slot.style.width = CELL + 'px';
                     if (month) el('span', null, slot).textContent = month;
                 });
             }

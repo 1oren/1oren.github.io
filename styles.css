@@ -283,6 +283,155 @@ main {
     padding: clamp(104px, 16vh, 150px) max(var(--s3), 4vw) calc(var(--s6) + 40px)
 }
 
+/* Work and contact are short, and on a desktop they were ending in most of
+   a screen of nothing. Centring them invents no content and costs no markup.
+   Only where there is height to spare, and min-height means the box always
+   grows to fit its content, so a tall view can never overflow off the top. */
+@media (min-height: 700px) {
+    main {
+        min-height: calc(100vh - 26px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center
+    }
+}
+
+/* the page ends in a live prompt instead of white space, so the room under
+   the content reads as an idle terminal rather than a gap */
+.idle {
+    margin: var(--s5) 0 0;
+    max-width: none;
+    font-size: var(--t-sm);
+    color: var(--faint)
+}
+
+.idle u {
+    text-decoration: none
+}
+
+.idle i {
+    display: inline-block;
+    width: 7px;
+    height: 14px;
+    margin-left: 4px;
+    vertical-align: -2px;
+    background: var(--accent);
+    animation: blink 1.05s steps(1) infinite
+}
+
+/* ============================================================
+   second column — desktop only
+   Below 1100px none of this applies and the page is the single
+   column it has always been, with #side left out entirely.
+   The contributions grid deliberately stays in the main column,
+   where it has the width to fill; the sidebar carries live
+   detail instead, and repeats nothing the role line says.
+   ============================================================ */
+#side {
+    display: none
+}
+
+@media (min-width: 1100px) {
+    main {
+        max-width: 1210px;
+        /* replaces the flex box above; align-content does the vertical
+           centring that justify-content was doing there */
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 272px;
+        column-gap: var(--s5);
+        align-content: center
+    }
+
+    .view,
+    .idle {
+        grid-column: 1
+    }
+
+    #side {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        padding-left: var(--s4);
+        border-left: 1px solid var(--line);
+        font-size: var(--t-sm)
+    }
+
+    /* each block after the first is ruled off from the one above, the same
+       way .gh-activity is separated from the page */
+    #side section+section {
+        margin-top: var(--s4);
+        /* pulled back out through #side's padding so the rule meets the
+           divider instead of floating clear of it */
+        margin-left: calc(var(--s4) * -1);
+        padding: var(--s3) 0 0 var(--s4);
+        border-top: 1px solid var(--line)
+    }
+
+    #side dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 8ch 1fr;
+        gap: 3px var(--s2);
+        align-content: start
+    }
+
+    #side dt {
+        color: var(--accent);
+        white-space: nowrap
+    }
+
+    #side dd {
+        margin: 0;
+        color: var(--dim)
+    }
+
+    /* The frames are white-on-transparent PNGs used as masks, so what you
+       see is this background colour showing through the lettering — which
+       is why the art inherits the accent instead of carrying its own.
+       They are declared here, inside the 1100px query, so that a phone,
+       where #side is display:none, never requests 191KB of artwork. */
+    #side .rain {
+        --f0: url(rain/frame-00.png);
+        --f1: url(rain/frame-01.png);
+        --f2: url(rain/frame-02.png);
+        --f3: url(rain/frame-03.png);
+        --f4: url(rain/frame-04.png);
+        --f5: url(rain/frame-05.png);
+        --f6: url(rain/frame-06.png);
+        --f7: url(rain/frame-07.png);
+        --f8: url(rain/frame-08.png);
+        --f9: url(rain/frame-09.png);
+        --f10: url(rain/frame-10.png);
+
+        /* the frames are 640 x 524; the column decides the real size */
+        width: 100%;
+        aspect-ratio: 640 / 524;
+        background: rgba(var(--accent-rgb), .78);
+        -webkit-mask: var(--f0) center / 100% 100% no-repeat;
+        mask: var(--f0) center / 100% 100% no-repeat;
+        /* 11 frames over 550ms — 20 a second. steps(1) means each frame is
+           held rather than cross-faded, which is what keeps it looking
+           typed instead of blurred. */
+        animation: rain 550ms steps(1) infinite
+    }
+
+    /* Only the rain moves between frames; the lamp, umbrella and cats are
+       drawn identically in all eleven, so they sit perfectly still. */
+    @keyframes rain {
+        0% { -webkit-mask-image: var(--f0); mask-image: var(--f0) }
+        9.09% { -webkit-mask-image: var(--f1); mask-image: var(--f1) }
+        18.18% { -webkit-mask-image: var(--f2); mask-image: var(--f2) }
+        27.27% { -webkit-mask-image: var(--f3); mask-image: var(--f3) }
+        36.36% { -webkit-mask-image: var(--f4); mask-image: var(--f4) }
+        45.45% { -webkit-mask-image: var(--f5); mask-image: var(--f5) }
+        54.55% { -webkit-mask-image: var(--f6); mask-image: var(--f6) }
+        63.64% { -webkit-mask-image: var(--f7); mask-image: var(--f7) }
+        72.73% { -webkit-mask-image: var(--f8); mask-image: var(--f8) }
+        81.82% { -webkit-mask-image: var(--f9); mask-image: var(--f9) }
+        90.91% { -webkit-mask-image: var(--f10); mask-image: var(--f10) }
+    }
+}
+
 /* ============================================================
    status bar
    A vim/tmux statusline pinned to the bottom. It earns its place
@@ -329,7 +478,15 @@ main {
     background: var(--accent);
     color: var(--on-accent);
     font-weight: 700;
-    border-right: 0
+    border-right: 0;
+    transition: background .15s, color .15s
+}
+
+/* pressing : inverts the badge while a command line would be open, so the
+   mode it claims to be in is one the page actually has (keys.js) */
+.cmd #status .mode {
+    background: var(--fg);
+    color: var(--bg)
 }
 
 #status .path {
@@ -763,9 +920,12 @@ a.row:hover .desc {
     justify-content: flex-start
 }
 
+/* Shares the width with its column, same as .gh-week below. The label
+   inside is absolutely positioned, so it still sits at the column's start. */
 .gh-month {
     position: relative;
-    flex-shrink: 0;
+    flex: 1 1 0;
+    min-width: 0;
     height: 14px
 }
 
@@ -786,13 +946,22 @@ a.row:hover .desc {
     overflow: hidden
 }
 
+/* github.js decides how many columns fit at the fixed cell size and never
+   draws more than a year's worth, so on anything wide the grid used to stop
+   short of its own heading rule. The columns now share the width instead:
+   the count is still what fits, the cells just take up the remainder. */
 .gh-week {
     display: flex;
+    flex: 1 1 0;
+    min-width: 0;
     flex-direction: column
 }
 
 .gh-cell {
     flex-shrink: 0;
+    /* width comes from the column, height from the ratio — both have to be
+       left alone here for the fill above to work */
+    aspect-ratio: 1;
     border-radius: 1px;
     background: var(--gh-empty)
 }
@@ -1170,6 +1339,7 @@ a.row:hover .desc {
 
     /* the caret stays visible, it just stops flashing */
     #boot .cur,
+    .idle i,
     h1 .caret,
     h1 .caret.blink {
         animation: none;
@@ -1182,5 +1352,12 @@ a.row:hover .desc {
 
     .gh-tip.on {
         opacity: 1
+    }
+
+    /* The rain stops; the drawing stays. Clamping the duration instead
+       would flick through all eleven frames in a hundredth of a second,
+       which is the one thing this query exists to prevent. */
+    #side .rain {
+        animation: none
     }
 }

@@ -99,6 +99,56 @@
             </div>
         </div>
 
+        <!-- Outside the views, so it sits under whichever one is open. -->
+        <p class="idle" aria-hidden="true"><u>loren@portfolio : ~ $</u><i></i></p>
+
+        <!-- The second column, 1100px and up; display:none below that, so
+             phones never see it. No university or department here: the role
+             line under the name already says both. side.js fills the three
+             live values, and the placeholders stand if it never runs. -->
+        <aside id="side" aria-label="At a glance">
+            <section>
+                <p class="k">session</p>
+                <dl>
+                    <dt>local</dt>
+                    <dd data-clock>--:--</dd>
+                    <dt>where</dt>
+                    <dd>Epirus, Greece</dd>
+                    <dt>status</dt>
+                    <dd>open to work</dd>
+                    <dt>uptime</dt>
+                    <dd data-uptime>0s</dd>
+                    <dt data-pushed-k>pushed</dt>
+                    <dd data-pushed>&hellip;</dd>
+                </dl>
+            </section>
+
+            <!-- DRAFT: replace these with what you actually use. Keep the
+                 keys short, they share an 8ch column with the block above. -->
+            <section>
+                <p class="k">skills</p>
+                <dl>
+                    <dt>lang</dt>
+                    <dd>Python, Java, C</dd>
+                    <dt>ml</dt>
+                    <dd>PyTorch, scikit-learn</dd>
+                    <dt>tools</dt>
+                    <dd>Git, Linux, SQL</dd>
+                </dl>
+            </section>
+
+            <!-- Eleven frames of ASCII art in rain/, played as a loop. They
+                 are alpha masks, not pictures: the stylesheet pours the
+                 accent colour through them, so the art follows the theme
+                 instead of being baked pink. No JS — it is pure CSS, and it
+                 only exists above 1100px, so phones never fetch the frames. -->
+            <section>
+                <p class="k">rain</p>
+                <div class="rain" role="img"
+                     aria-label="Two cats sheltering under an umbrella in the rain, beside a street lamp"></div>
+            </section>
+        </aside>
+
     </main>
 
     <!-- router.js keeps .path and .pos in step with the active view -->
@@ -118,6 +168,8 @@
     <script src="github.js"></script>
     <script src="soon.js"></script>
     <script src="nav.js"></script>
+    <script src="side.js"></script>
+    <script src="keys.js"></script>
 </body>
 
 </html>
