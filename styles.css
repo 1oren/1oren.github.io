@@ -287,6 +287,9 @@ main {
     display: flex;
     align-items: stretch;
     height: 26px;
+    /* fixed height, so anything too wide is clipped rather than pushed out
+       the top of the bar */
+    overflow: hidden;
     border-top: 1px solid var(--line);
     background: rgba(var(--bg-rgb), .92);
     -webkit-backdrop-filter: blur(8px);
@@ -307,7 +310,8 @@ main {
     display: flex;
     align-items: center;
     padding: 0 12px;
-    border-right: 1px solid var(--line-soft)
+    border-right: 1px solid var(--line-soft);
+    white-space: nowrap
 }
 
 #status .mode {
@@ -332,6 +336,12 @@ main {
 }
 
 @media (max-width: 680px) {
+
+    /* no room for the path and a message side by side, so the message
+       takes the path's place for as long as it is up */
+    #status.busy .path {
+        display: none
+    }
 
     #status .hide-sm {
         display: none
@@ -609,8 +619,11 @@ p:last-child {
     border-bottom: 0
 }
 
-/* the statusline answer, where vim would print a failed command */
+/* the statusline answer, where vim would print a failed command.
+   flex: 0 0 auto so it keeps its full width and .gap collapses instead —
+   shrinking this is what wrapped the text out of the bar. */
 #status .msg {
+    flex: 0 0 auto;
     color: var(--accent);
     border-right: 0;
     opacity: 0;

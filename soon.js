@@ -31,9 +31,13 @@
         if (slot) {
             slot.textContent = msg;
             slot.classList.add('on');
+            // narrow screens cannot fit the path and the message at once;
+            // the stylesheet drops the path while .busy is set
+            bar.classList.add('busy');
             clearTimeout(timer);
             timer = setTimeout(function () {
                 slot.classList.remove('on');
+                bar.classList.remove('busy');
             }, HOLD);
         }
 
