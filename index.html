@@ -73,8 +73,15 @@
         <div class="view" id="v-work">
             <p class="rev prompt"><u>loren@portfolio : ~ $</u> ls -l ./work</p>
             <h1 class="rev">Work</h1>
-            <div class="rev">
-                <p class="lede">Nothing posted yet.</p>
+            <div class="rev panel">
+                <p class="k">3 entries</p>
+                <!-- Plain divs: nothing to click until something is posted.
+                     Each becomes <a class="row" href="..."> with a .name and a
+                     .desc when it goes up, and the hover state comes back with
+                     it. -->
+                <div class="row"><n>01</n><span class="name pending">not posted yet</span></div>
+                <div class="row"><n>02</n><span class="name pending">not posted yet</span></div>
+                <div class="row"><n>03</n><span class="name pending">not posted yet</span></div>
             </div>
         </div>
 

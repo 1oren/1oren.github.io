@@ -547,7 +547,10 @@ p:last-child {
     text-align: right
 }
 
-.row:hover {
+/* Hover belongs to rows that lead somewhere. A row with nothing behind it
+   yet is a plain div, so it stays still — and gets the affordance back on
+   its own once it becomes a link. */
+a.row:hover {
     background: rgba(var(--accent-rgb), .07);
     color: var(--bright)
 }
@@ -558,13 +561,17 @@ p:last-child {
     white-space: pre
 }
 
-.row:hover n::before {
+a.row:hover n::before {
     content: "> ";
     color: var(--accent)
 }
 
-.row:hover .desc {
+a.row:hover .desc {
     color: var(--dim)
+}
+
+.row .pending {
+    color: var(--faint)
 }
 
 
