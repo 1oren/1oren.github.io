@@ -1,11 +1,18 @@
 /* GitHubActivity — plain-JS port of the React component */
         (function () {
+            /* boot.js holds its "fetching github activity" line until this
+               fires, so every exit from this file has to announce itself or
+               the boot sits waiting out its cap for nothing. */
+            function settled() {
+                document.dispatchEvent(new Event('gh:settled'));
+            }
+
             var host = document.getElementById('gh');
-            if (!host) return;
+            if (!host) { settled(); return; }
 
             var LOGIN = (host.getAttribute('data-user') || '').trim();
             // nothing to show without a handle, and a broken card is worse than none
-            if (!LOGIN || LOGIN.charAt(0) === '<') { host.hidden = true; return; }
+            if (!LOGIN || LOGIN.charAt(0) === '<') { host.hidden = true; settled(); return; }
 
             var CELL = 9;
             var MONTHS = 12;
@@ -339,5 +346,5 @@
                 }
             }).catch(function () {
                 /* offline or the api is down: the placeholder grid just stays put */
-            });
+            }).then(settled);   // after the catch, so it runs either way
         })();
