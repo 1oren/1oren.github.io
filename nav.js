@@ -14,6 +14,14 @@
     function setOpen(open) {
         nav.classList.toggle('open', open);
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+        /* The panel hangs off a fixed bar, so the page flow knows nothing
+           about it and would sit underneath. Measured once it is visible —
+           the class is already applied above, so offsetHeight is real — and
+           handed to the stylesheet, which pads main down by exactly that. */
+        document.documentElement.style.setProperty(
+            '--menu-h', open ? list.offsetHeight + 'px' : '0px'
+        );
     }
 
     function isOpen() { return nav.classList.contains('open'); }

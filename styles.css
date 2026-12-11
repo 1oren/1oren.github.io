@@ -10,6 +10,9 @@
     --bg: #0b090d;
     --bg-rgb: 11, 9, 13;
     --panel: rgba(255, 255, 255, .025);
+    /* a step below ground, same magenta cast, for surfaces that should read
+       as sunk into the page rather than floating over it */
+    --bg-sunk: #050408;
 
     /* ink warmed off the old green-grey #d7d7d1 to sit under the pink */
     --fg: #d9d4d7;
@@ -1030,15 +1033,23 @@ p:last-child {
         opacity: 0
     }
 
+    /* Nobody should need to know what ls does to find the nav. Pushed to
+       the right edge so it reads as a label for the bar rather than part
+       of the command being typed. */
+    #navtoggle .hint {
+        margin-left: auto;
+        color: var(--faint)
+    }
+
     #navlist {
         display: none;
         position: absolute;
         top: 100%;
         left: 0;
         right: 0;
-        background: rgba(var(--bg-rgb), .97);
-        -webkit-backdrop-filter: blur(8px);
-        backdrop-filter: blur(8px);
+        /* opaque and a step darker than the page, so the listing reads as a
+           surface of its own. No blur: nothing shows through it now. */
+        background: var(--bg-sunk);
         border-bottom: 1px solid var(--line)
     }
 
@@ -1084,8 +1095,12 @@ p:last-child {
         display: none
     }
 
+    /* The listing pushes the page down rather than covering it. It is
+       absolutely positioned, so nav.js measures it once it is visible and
+       hands the height over as --menu-h; this is the only way the flow can
+       know about a panel hanging off a fixed bar. */
     main {
-        padding-top: 92px
+        padding-top: calc(92px + var(--menu-h, 0px))
     }
 
     /* These stay text-sized on purpose: padding them out to 44px would drag
