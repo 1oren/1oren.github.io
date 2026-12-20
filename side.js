@@ -63,9 +63,16 @@
     tick();
     setInterval(tick, 1000);
 
-    /* ---------- when the site itself last changed ----------
-       A real figure, so the page dates itself honestly instead of looking
-       maintained. If the call fails, both halves of the row come out. */
+    /* ---------- when Loren last pushed to github ----------
+       Two sources, newest wins. The repos call gives an exact time but only
+       sees public repos. The contribution graph also counts private work, but
+       only by the day, so when it is the newer one the row says today,
+       yesterday or Nd ago. The graph counts issues and pull requests too, not
+       only pushes. If neither answers, both halves of the row come out. */
+
+    var gh = document.getElementById('gh');
+    var pushedAt = null;
+    var waiting = 2;
 
     function dropPushed() {
         ['[data-pushed-k]', '[data-pushed]'].forEach(function (sel) {
@@ -74,16 +81,49 @@
         });
     }
 
-    fetch('https://api.github.com/repos/1oren/1oren.github.io')
+    /* the calendar day in Athens, as a count of days, so two subtract cleanly */
+    function athensDay(date) {
+        var p = {};
+        new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Europe/Athens', year: 'numeric', month: 'numeric', day: 'numeric'
+        }).formatToParts(date).forEach(function (x) { p[x.type] = Number(x.value); });
+        return Date.UTC(p.year, p.month - 1, p.day) / 86400000;
+    }
+
+    function ago(date) {
+        var mins = Math.floor((Date.now() - date) / 60000);
+        return mins < 1 ? 'just now' :
+            mins < 60 ? mins + 'm ago' :
+                mins < 1440 ? Math.floor(mins / 60) + 'h ago' :
+                    Math.floor(mins / 1440) + 'd ago';
+    }
+
+    function showPushed() {
+        if (--waiting > 0) return;
+
+        var last = gh && gh.getAttribute('data-last');
+        var lastDay = last ? Date.parse(last + 'T00:00:00Z') / 86400000 : null;
+
+        if (lastDay !== null && (!pushedAt || lastDay > athensDay(pushedAt))) {
+            var days = Math.max(0, athensDay(new Date()) - lastDay);
+            set('pushed', days === 0 ? 'today' : days === 1 ? 'yesterday' : days + 'd ago');
+        } else if (pushedAt) {
+            set('pushed', ago(pushedAt));
+        } else {
+            dropPushed();
+        }
+    }
+
+    /* github.js sets data-last just before this fires. It can already have
+       fired if the graph loaded first, hence the flag. */
+    if (!gh || gh.hasAttribute('data-settled')) showPushed();
+    else document.addEventListener('gh:settled', showPushed, { once: true });
+
+    fetch('https://api.github.com/users/1oren/repos?sort=pushed&per_page=1')
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) {
-            if (!j || !j.pushed_at) { dropPushed(); return; }
-            var mins = Math.floor((Date.now() - new Date(j.pushed_at)) / 60000);
-            set('pushed',
-                mins < 1 ? 'just now' :
-                    mins < 60 ? mins + 'm ago' :
-                        mins < 1440 ? Math.floor(mins / 60) + 'h ago' :
-                            Math.floor(mins / 1440) + 'd ago');
+        .then(function (repos) {
+            if (repos && repos[0] && repos[0].pushed_at) pushedAt = new Date(repos[0].pushed_at);
         })
-        .catch(dropPushed);
+        .catch(function () { /* the graph may still answer */ })
+        .then(showPushed);
 })();

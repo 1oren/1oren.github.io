@@ -4,6 +4,7 @@
                fires, so every exit from this file has to announce itself or
                the boot sits waiting out its cap for nothing. */
             function settled() {
+                if (host) host.setAttribute('data-settled', '');
                 document.dispatchEvent(new Event('gh:settled'));
             }
 
@@ -337,6 +338,13 @@
             Promise.all([fetchCalendar(LOGIN), fetchRepos(LOGIN)]).then(function (res) {
                 if (res[0]) {
                     contributions = res[0];
+                    // side.js reads this for its pushed row once gh:settled fires
+                    for (var i = contributions.length - 1; i >= 0; i--) {
+                        if (contributions[i].count > 0) {
+                            host.setAttribute('data-last', contributions[i].date);
+                            break;
+                        }
+                    }
                     renderHeading();
                     renderGrid();
                 }
